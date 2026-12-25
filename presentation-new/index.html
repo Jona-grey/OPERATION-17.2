@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OP.17:2 presentation</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:dark;--k:#111;--b:#f2eee4;--a:#ff5900;--navy:#14243d;--tan:#b5a589;--bar:0px}
+.y{--a:#ffc400}.nv{background:var(--navy)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
+body{margin:0;background:var(--k);color:var(--b);font:400 clamp(17px,1.25vw,20px)/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:125%;font-weight:800;line-height:1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(31px,4.7vw,74px);text-transform:uppercase}h3{font-size:clamp(19px,1.7vw,27px);line-height:1.1}
+p{margin:0;max-width:54ch}img{display:block;max-width:100%}.bw{filter:grayscale(1) contrast(1.12)}
+section{min-height:calc(100svh - var(--bar));padding:clamp(60px,6.5vw,104px) clamp(20px,6vw,110px);display:grid;align-content:center;gap:clamp(28px,3.6vw,56px);position:relative}
+.block{justify-self:start;background:var(--a);color:#111;padding:.28em .42em .3em;max-width:100%}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);align-items:center}
+.full{padding:0;overflow:hidden;align-content:stretch}.full>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+</style>
+</head>
+<body>
+<style>
+#gate{position:fixed;inset:0;z-index:50;background:#000;display:grid;place-items:center;transition:opacity .9s,visibility .9s}
+#gate button{font:800 clamp(18px,1.5vw,24px)/1 Archivo,Arial,sans-serif;font-stretch:125%;color:#ff5900;background:none;border:2px solid #ff5900;padding:1.05em 2.6em;cursor:pointer;transition:background .25s,color .25s}
+#gate button:hover{background:#ff5900;color:#000}
+html.shut{overflow:hidden}html:not(.shut) #gate{opacity:0;visibility:hidden}
+:focus-visible{outline:3px solid #ffc400;outline-offset:4px}
+.intro{background:#000;min-height:190vh;padding:0;display:block;align-content:start}
+.intro div{position:sticky;top:0;height:100svh;display:grid;place-items:center}
+.intro p{font-size:clamp(30px,5vw,80px);font-weight:300;font-stretch:125%;letter-spacing:-.01em;line-height:1}
+.intro i{position:absolute;bottom:40px;left:50%;width:2px;height:64px;background:#ff5900;transform-origin:top;animation:dn 2.2s ease-in-out infinite}
+@keyframes dn{0%{transform:scaleY(0)}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+#hud{position:fixed;z-index:20;right:18px;bottom:18px;width:176px;color:#ff5900;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;transition:opacity .3s}
+#nx{all:unset;box-sizing:border-box;cursor:pointer;width:100%;height:42px;padding:0 13px;margin-bottom:4px;white-space:nowrap;display:flex;align-items:center;justify-content:space-between;background:#ff5900;color:#000;font:800 14px/1 Archivo,Arial,sans-serif;font-stretch:112%;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s}
+#nx.on{opacity:1;visibility:visible;transform:none}#nx:hover{background:#fff}#nx:focus-visible{outline:3px solid #ffc400;outline-offset:2px}#nx svg{width:15px;height:18px;flex:none;animation:nd 1.5s ease-in-out infinite}#nx.up svg{transform:rotate(180deg);animation:none}@keyframes nd{50%{transform:translateY(4px)}}
+#rd{background:#000;padding:8px;display:grid;gap:7px;position:relative}#rd::before,#rd::after{content:"";position:absolute;width:9px;height:9px;border:solid #ff5900;border-width:1.5px 0 0 1.5px;left:0;top:0}#rd::after{left:auto;top:auto;right:0;bottom:0;border-width:0 1.5px 1.5px 0}
+#rd>div{display:flex;justify-content:space-between;align-items:center}#pg{font-size:18px;font-weight:700;letter-spacing:-.05em}#pg small{font-size:11px;font-weight:500;opacity:.75;letter-spacing:0}
+#rd svg{display:block;overflow:visible}#g2 path{fill:#ff5900;opacity:.22;transition:opacity .3s}#g2 path.f{opacity:1}#g4 i{width:1.5px;height:5px;background:#ff5900;opacity:.45;transition:height .3s,opacity .3s}#g4 i.d{opacity:1}#g4 i.c{height:13px;opacity:1}#g4{height:13px;align-items:flex-end!important}
+@media(max-width:820px){#hud{right:10px;bottom:10px;width:156px}#nx{height:42px;font-size:13px}#rd{padding:7px;gap:6px}#pg{font-size:16px}section:not(.full,.solo,.intro,.ex,.col){padding-block:80px 130px}.col h2{padding-top:80px!important;padding-right:80px!important}}
+#hb{position:fixed;z-index:20;top:18px;right:18px;width:44px;height:44px;background:#000;border:0;cursor:pointer;display:grid;place-content:center;gap:5px}#hb i{width:20px;height:2px;background:#ff5900;transition:transform .25s}#hb:hover i:last-child{transform:translateX(5px)}
+#hb{transition:top .3s}#hb.on{top:4px;background:none}#hb.on i{background:#111}#hb.on i:nth-child(1){transform:translateY(7px) rotate(45deg)}#hb.on i:nth-child(2){opacity:0}#hb.on i:nth-child(3){transform:translateY(-7px) rotate(-45deg)!important}
+#menu{position:fixed;top:0;left:0;right:0;z-index:19;height:52px;background:#ff5900;display:flex;justify-content:center;overflow-x:auto;scrollbar-width:none;padding:0 70px;transform:translateY(-100%);visibility:hidden;transition:transform .3s,visibility .3s}#menu::-webkit-scrollbar{display:none}#menu.on{transform:none;visibility:visible}
+#menu a{flex:none;display:flex;align-items:center;padding:0 clamp(13px,1.6vw,25px);color:#111;text-decoration:none;font-weight:800;font-stretch:125%;font-size:14px;text-transform:uppercase;white-space:nowrap}#menu a:hover{background:#00000022}#menu a.on{background:#111;color:#ff5900}#menu a:focus-visible{outline-offset:-4px}
+@media(max-width:820px){#menu{justify-content:flex-start;padding:0;right:62px;box-shadow:62px 0 0 #ff5900}#menu::after{content:"";flex:none;width:1px}}
+@media(max-width:820px){.cover .c,.ph .c{padding-bottom:138px!important}.solo div:not(.m){padding-bottom:128px}}
+</style>
+<script>document.documentElement.classList.add('shut')</script>
+<div id="gate"><button type="button">Start</button></div>
+<button id="hb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+<div id="hud"><button id="nx" type="button"><span>Next section</span><svg viewBox="0 0 15 18" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M7.5 1v15M1.5 10l6 6 6-6"/></svg></button><div id="rd" aria-hidden="true"><div><span id="pg"></span><svg id="g2" width="23" height="23" viewBox="-15 -15 30 30"></svg></div><div id="g4"></div></div></div>
+<nav id="menu" aria-label="Jump to"><a href="#today">Today</a><a href="#shift">The shift</a><a href="#look">The look</a><a href="#logo">The logo</a><a href="#color">Color</a><a href="#use">In use</a><a href="#next">What's next</a></nav>
+<section class="intro"><div><p>Introducing</p><i aria-hidden="true"></i></div></section>
+
+<style>
+.cover .bg{object-position:50% 12%;filter:grayscale(1) contrast(1.08) brightness(1.05)}
+.cover .c{position:relative;display:grid;place-items:center;padding:6vh 20px}.cover .c img{width:66vw}@media(max-width:820px){.cover .c{align-items:end;padding-bottom:12vh}}@media(min-width:821px){.cover{background:#000}.cover .bg{left:auto;right:0;width:62%}.cover .c{justify-items:start;padding-left:6vw}.cover .c img{width:min(520px,36vw)}}
+</style>
+<section class="full cover"><img class="bg" src="img/garrett-studio.jpg" alt="Garrett Gross, black and white studio portrait"><div class="c"><img src="img/op-o.png" alt="OP.17:2"></div></section>
+
+<style>
+.shot{margin:0;border:1px solid #ffffff30}.shot img{width:100%}.shot figcaption{padding:10px 14px;font-size:15px;color:#c9c4b9}
+.ls{margin:0;padding:0;list-style:none}.ls li{padding-block:clamp(13px,1.4vw,21px);border-top:1px solid #f2eee438}.ls p{color:#c9c4b9;margin-top:4px}
+</style>
+<style>.nb{font-size:clamp(31px,3.7vw,60px)}.nb span{display:inline-block}</style>
+<section id="today">
+<div style="display:grid;gap:clamp(18px,2vw,32px)"><p style="font-size:clamp(19px,1.8vw,28px);line-height:1.35;max-width:46ch">Garrett, your team has handed law enforcement</p>
+<h2 class="nb"><span>31 cases.</span> <span>12 counties.</span> <span>3 states.</span></h2>
+<h2 class="nb block">And your website is hiding it</h2></div>
+<div class="two" style="align-items:start"><figure class="shot"><img src="img/before.jpg" alt="Current op17two.com home page on a laptop"><figcaption>Your home page today. None of those numbers are on this first screen.</figcaption></figure>
+<ul class="ls">
+<li><h3>The ask is buried</h3><p>On a laptop, both main buttons sit below the first screen. Only the header's Donate shows.</p></li>
+<li><h3>The page never ends</h3><p>About 21 screens of scrolling on a tablet, including a full volunteer application.</p></li>
+<li><h3>The story breaks off</h3><p>Garrett's bio stops mid-word: “worth everything he ha”.</p></li></ul></div>
+</section>
+
+<style>
+.marks{background:var(--b);color:#111}
+.ans{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}@media(max-width:820px){.ans{grid-template-columns:minmax(0,1fr)}}
+.mk{display:grid;grid-template-columns:1.34fr 1fr 1fr;gap:clamp(8px,1vw,16px);max-width:1180px}.mk img{width:100%;aspect-ratio:4/3;object-fit:cover}.mk img:first-child{grid-row:span 2;height:100%;aspect-ratio:auto}
+@media(max-width:820px){.mk{grid-template-columns:1fr 1fr}.mk img:first-child{grid-column:1/-1;grid-row:auto;aspect-ratio:1;height:auto}}
+</style>
+<section class="marks"><h2>One mission. Too many marks.</h2>
+<div class="ans"><div class="mk"><img src="img/logo-current.jpg" alt="Round badge"><img src="img/m-script.jpg" alt="Script lettering on a cap"><img src="img/m-stencil.jpg" alt="Stencil lettering on a hoodie"><img src="img/m-slab.jpg" alt="Slab lettering on a cap"><img src="img/m-cross.jpg" alt="Italic lettering and cross on a crewneck"></div>
+<div style="display:grid;gap:clamp(18px,2vw,30px)"><p>Five pieces, five different looks. None of them can become the one people recognize.</p>
+<h2 class="block" style="font-size:clamp(25px,2.7vw,44px);line-height:1.08">The answer: one unified branding strategy and story</h2></div></div></section>
+
+<style>
+.turn .p{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(14px,2.4vw,40px);align-items:center}.turn .p img{width:100%;aspect-ratio:1;object-fit:cover}
+.turn .p .old{border-radius:50%;filter:grayscale(1) brightness(.75)}.turn .p span{font-size:clamp(28px,4vw,64px);color:var(--a);font-weight:800}
+.turn .t{display:grid;gap:22px}
+</style>
+<section class="turn" id="shift"><h2 style="max-width:19ch">Move the light from the punishment to the protected</h2>
+<div class="two"><div class="p"><img class="old" src="img/logo-current.jpg" alt="Current badge: a man sinking with a millstone"><span aria-hidden="true">→</span><img src="img/crest-b.png" alt="New crest: the millstone and chain, no man"></div>
+<div class="t"><p>Today's badge shows a man drowning. It is powerful, and it makes the offender the center of the brand.</p><p>The verse ends somewhere else. Its last words are “these little ones.” That is who donors give for, who churches pray for, and who the officers show up for.</p><h3>Keep the stone. Lose the man.</h3></div></div></section>
+
+<style>
+.tb{padding-inline:clamp(12px,2.4vw,40px)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,290px);gap:8px}
+.g img{width:100%;height:100%;object-fit:cover}.w3{grid-column:span 3}.w4{grid-column:span 4}.w5{grid-column:span 5}
+.g .n{background:var(--a);color:#111;padding:clamp(14px,1.5vw,24px);display:flex;flex-direction:column;justify-content:space-between}.g .n p{font-size:clamp(15px,1.15vw,18px);line-height:1.35}
+.tb details{font-size:14px;color:#a9a498}.tb summary{cursor:pointer;min-height:32px}
+@media(max-width:820px){.g{grid-template-columns:1fr 1fr;grid-auto-rows:44vw;grid-auto-flow:dense}.g>*{grid-column:auto!important}.g .n,.g>:last-child{grid-column:1/-1!important}}
+</style>
+<section class="tb" id="look"><h2>The look men and women already respect</h2>
+<div class="g">
+<img class="w5 bw" src="img/t-swat.jpg" alt="FBI SWAT team in formation"><div class="n w3" style="background:var(--navy);color:#ffc400"><h3>Federal and tactical</h3><p>Plain type. High contrast. Nothing decorative.</p></div><img class="w4 bw" src="img/t-rappel.jpg" alt="FBI SWAT member rappelling">
+<img class="w4 bw" src="img/t-paint.jpg" alt="Soldier applying face paint in a mirror"><img class="w5" src="img/t-patch.jpg" alt="Two Army unit patches held in open hands"><div class="n w3" style="background:#50563c;color:var(--b)"><h3>Military</h3><p>A unit patch. You wear it because you belong.</p></div>
+<img class="w3 bw" src="img/t-sil.jpg" alt="Marine in silhouette at dusk"><img class="w5 bw" src="img/t-heli.jpg" alt="Helicopter crossing the sun" style="object-position:50% 45%"><img class="w4" src="img/t-mc3.jpg" alt="Choir Boys motorcycle club vest" style="object-position:50% 45%">
+<div class="n w3"><h3>Motorcycle clubs</h3><p>One big back patch. Brotherhood you can read across a parking lot.</p></div><img class="w5" src="img/t-mc1.jpg" alt="Black Sheep vest reading Jesus Is Lord" style="object-position:50% 55%"><img class="w4" src="img/t-mc2.jpg" alt="Leather vest with winged back patch" style="object-position:50% 55%">
+</div>
+<p style="font-size:clamp(19px,1.8vw,28px);line-height:1.3;font-weight:600">What they share: one mark, worn the same way by everyone on the team.</p>
+<details><summary>Photo credits</summary>Public domain: Federal Bureau of Investigation; U.S. Army Fort McCoy; U.S. Army; Tech. Sgt. Chad Thompson; Marines from Arlington, VA; Maj. Robert Fellingham. CC BY-SA 3.0, cropped, via Wikimedia Commons: Phoenician Patriot (Black Sheep, Choir Boys); StarHOG (Latin American Motorcycle Association). Shown as style reference only. No affiliation or endorsement.</details>
+</section>
+
+<style>.solo{padding:0;gap:0;grid-template-columns:1fr 1fr;align-content:stretch}.solo div{display:grid;place-items:center;padding:36px 20px;min-height:42vh}.solo img{width:min(30vh,22vw)}.solo .m{grid-column:1/-1;background:#000;min-height:46vh}.solo .m img{width:min(640px,50vw)}@media(max-width:820px){.solo img{width:36vw}.solo .m img{width:76vw}}</style>
+<section class="solo" id="logo"><div class="m"><img src="img/op-o.png" alt="The main OP.17:2 logo in hunter orange on black"></div><div style="background:#ff5900"><img src="img/crest-k.png" alt="The new OP.17:2 crest, black on hunter orange"></div><div class="nv"><img src="img/crest-y.png" alt="The crest in yellow on navy"></div></section>
+
+<style>
+.lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);align-items:end}.lead figure{margin:0;display:grid;gap:26px}.lead img{width:100%}.lead figcaption{min-height:7.5em}
+.lead p,.eq p{margin-top:10px;color:#d5d0c5}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:clamp(14px,2.2vw,40px)}
+.eq figure{margin:0;display:grid;grid-template-rows:clamp(130px,15vw,230px) auto;gap:28px}.eq .i{display:grid;place-items:center}.eq .i img{max-height:clamp(130px,15vw,230px);width:auto}
+.eq>span{height:clamp(130px,15vw,230px);display:grid;place-items:center;font-size:clamp(34px,4vw,62px);font-weight:300;color:var(--a);line-height:1}
+.spin{animation:s 60s linear infinite}@keyframes s{to{transform:rotate(1turn)}}
+.call{position:relative;width:min(100%,1080px);margin:auto;aspect-ratio:2.7}.call img{position:absolute;height:100%;left:50%;transform:translateX(-50%)}
+.call ul{list-style:none;margin:0;padding:0}.call li{position:absolute;top:var(--y);display:flex;align-items:center;gap:14px;transform:translateY(-50%);line-height:1.25;white-space:nowrap}
+.call li b{display:block;font-weight:800;font-stretch:125%;font-size:clamp(16px,1.45vw,23px)}.call li span{color:#d5d0c5;font-size:16px}
+.call li::after{content:"";flex:1;height:2px;background:var(--a)}.call li::before{content:"";order:2;flex:none;width:14px;height:14px;border-radius:50%;background:var(--a);box-shadow:0 0 0 3px var(--navy);margin-left:-14px}
+.call .l{left:0;width:var(--x)}.call .r{right:0;width:var(--x);flex-direction:row-reverse}.call .r::before{margin:0 -14px 0 0}
+@media(max-width:820px){.lead,.eq{grid-template-columns:minmax(0,1fr)}.eq figure{grid-template-rows:auto auto;gap:16px}.eq .i{justify-content:start}.eq .i img{max-height:115px}.eq>span{height:auto;justify-content:start}
+.call{aspect-ratio:auto;display:grid;gap:26px}.call img{position:static;transform:none;height:auto;width:62%}.call ul{display:grid;gap:16px}.call li{position:static;transform:none;width:auto!important;flex-direction:row!important;white-space:normal}.call li::after{display:none}.call li::before{order:-1;margin:0!important;flex:none}}
+</style>
+<section class="y nv"><h2 class="block">The logo, explained</h2>
+<div class="lead"><figure><img src="img/op-y.png" alt="Main logo: OP.17:2"><figcaption><h3>The main logo leads</h3><p>OP is the operation. 17:2 is the verse. It is the first thing people see: the back of a jacket, the front of a hat, the top of every page.</p></figcaption></figure>
+<figure><img src="img/out-b.png" alt="Outline logo: OP.17:2"><figcaption><h3>The outline is the backup</h3><p>Same logo, lighter. For one-color jobs like embroidery, stamps and engraving.</p></figcaption></figure></div></section>
+<section class="y nv"><h2>The crest backs it up</h2>
+<style>@media(max-width:820px){.eq{grid-template-columns:minmax(0,1fr) auto minmax(0,1.35fr) auto minmax(0,1fr);gap:0 9px;align-items:center}.eq figure{display:contents}.eq .i{grid-row:1;justify-content:center;margin-bottom:22px}.eq .i img{width:100%;max-height:none}.eq>span{grid-row:1;height:auto;justify-content:center;font-size:26px;margin-bottom:22px}section:has(>.eq){padding-block:66px 112px!important;gap:26px}.eq figcaption{grid-column:1/-1;padding:11px 0;border-top:1px solid #f2eee433}.eq figcaption h3{font-size:18px}.eq figcaption p{margin-top:4px;font-size:16px;line-height:1.4}}</style>
+<div class="eq">
+<figure><div class="i"><img class="spin" src="img/stone-b.png" alt="Millstone"></div><figcaption><h3>The millstone</h3><p>Straight from Luke 17:2. The weight of harming a child.</p></figcaption></figure><span aria-hidden="true">+</span>
+<figure><div class="i"><img src="img/chain-b.png" alt="Three chain links"></div><figcaption><h3>The chain</h3><p>We are here to make disciples. Every link is one of us, and it only holds if we all do.</p><p>Matthew 28:19</p></figcaption></figure><span aria-hidden="true">=</span>
+<figure><div class="i"><img src="img/simple-y.png" alt="Millstone and chain combined"></div><figcaption><h3>The crest</h3><p>One mark that holds up small: a cap, a sleeve, a profile photo.</p></figcaption></figure>
+</div></section>
+<section class="y nv">
+<div class="call"><img src="img/crest-b.png" alt="Full crest with callouts"><ul><li class="l" style="--y:12.4%;--x:42.06%"><div><b>The name</b><span>Always on top</span></div></li><li class="l" style="--y:47.6%;--x:39.24%"><div><b>The chain</b><span>Us, linked together</span></div></li><li class="r" style="--y:22.5%;--x:47.98%"><div><b>The millstone</b><span>Luke 17:2</span></div></li><li class="r" style="--y:66.5%;--x:34.65%"><div><b>The job</b><span>Detect, protect, defend</span></div></li></ul></div></section>
+
+<style>
+.col{padding:0;gap:0;align-content:stretch;grid-template-rows:auto 1fr}.col h2{padding:clamp(50px,5vw,80px) clamp(20px,6vw,110px) clamp(26px,3vw,46px)}
+.cg>div:first-child{grid-column:span 2}.cg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:minmax(clamp(230px,40vh,420px),1fr)}
+.cg div{padding:clamp(14px,1.6vw,26px);display:flex;flex-direction:column;justify-content:space-between;font-size:15px;line-height:1.35}.cg .i{flex:1;display:grid;place-items:center;padding:16px 0 22px}.cg .i img{max-height:clamp(62px,12.5vh,125px);max-width:62%}
+.cg h3{font-size:clamp(16px,1.35vw,22px)}
+.pt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:clamp(210px,52vh,520px)}.pt div{background-size:clamp(210px,21vw,330px)}
+@media(max-width:820px){.lead figcaption{min-height:0}.cg{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(196px,auto)}.cg .i img{max-height:74px}.pt{grid-template-columns:1fr 1fr;height:120vw}}
+</style>
+<section class="col" id="color"><h2>Color and pattern</h2>
+<div><div class="cg">
+<div style="background:#ff5900;color:#111"><span class="i"><img src="img/crest-k.png" alt=""></span><span><h3>Hunter Orange</h3>#FF5900<br>Visibility / Urgency</span></div>
+<div style="background:#111"><span class="i"><img src="img/op-o.png" alt=""></span><span><h3>Black</h3>#111111<br>Strength / Resolve</span></div>
+<div style="background:#14243d"><span class="i"><img src="img/crest-y.png" alt=""></span><span><h3>Navy</h3>#14243D<br>Authority / Intelligence</span></div>
+<div style="background:#ffc400;color:#111"><span class="i"><img src="img/op-k.png" alt=""></span><span><h3>Yellow</h3>#FFC400<br>Lettering on navy</span></div>
+<div style="background:#c5a253;color:#111"><span class="i"><img src="img/stone-k.png" alt=""></span><span><h3>Gold</h3>#C5A253<br>Honor / Justice</span></div>
+<div style="background:#50563c"><span class="i"><img src="img/chain-t.png" alt=""></span><span><h3>Olive Drab</h3>#50563C<br>Field Operations</span></div>
+<div style="background:#73785b;color:#111"><span class="i"><img src="img/simple-k.png" alt=""></span><span><h3>Ranger Green</h3>#73785B<br>Utility / Discipline</span></div>
+<div style="background:#b5a589;color:#111"><span class="i"><img src="img/word-k.png" alt=""></span><span><h3>Field Tan</h3>#B5A589<br>Terrain / Camouflage</span></div>
+<div style="background:#493d30"><span class="i"><img src="img/op-t.png" alt=""></span><span><h3>Earth Brown</h3>#493D30<br>Grounded / Rugged</span></div>
+</div>
+<div class="pt"><div style="background:url(img/camo.jpg) center/cover"></div><div style="background-image:url(img/pat-k.png)"></div><div style="background-image:url(img/pat-o.png)"></div><div style="background-image:url(img/pat-n.png)"></div></div></div>
+</section>
+
+<style>
+.ph .bg{filter:grayscale(1) contrast(1.15) brightness(.6)}.ph .c{position:relative;display:grid;padding:clamp(24px,5vw,80px)}
+</style>
+<section class="full ph" id="use"><img class="bg" src="img/hero-arrest-night.jpg" alt="Garrett at night during an operation" style="object-position:40% 12%"><div class="c" style="align-items:end"><img src="img/op-y.png" alt="OP.17:2 logo" style="width:min(460px,60vw)"></div></section>
+<section class="full ph"><img class="bg" src="img/cross-procession.jpg" alt="Procession carrying the cross" style="filter:grayscale(1) contrast(1.1) brightness(.42)"><div class="c" style="place-items:center"><img src="img/verse-o.png" alt="Better a millstone around his neck and cast into the sea than cause a little one to sin" style="width:min(600px,76vw)"></div></section>
+<section class="full ph"><img class="bg" src="img/camo.jpg" alt="Woodland camouflage" style="filter:brightness(.55)"><div class="c" style="place-items:center"><img src="img/crest-o.png" alt="Crest on camouflage" style="width:min(44vh,50vw)"></div></section>
+<style>
+.ex{background:#000;align-content:center;gap:0}
+.ex button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid #f2eee440;min-height:clamp(104px,18svh,170px);transition:color .25s}
+.ex button:first-of-type{border:0}
+.ex b{font-size:clamp(24px,3.4vw,52px);font-weight:800;font-stretch:125%;letter-spacing:-.035em;line-height:1}
+.pl{flex:none;width:clamp(48px,4.4vw,66px);aspect-ratio:1;border-radius:50%;border:2px solid #ff5900;position:relative;transition:background .25s,transform .35s}
+.pl::before,.pl::after{content:"";position:absolute;left:28%;right:28%;top:50%;height:2px;margin-top:-1px;background:#ff5900}.pl::after{transform:rotate(90deg)}
+.ex button:hover,.ex button:focus-visible{color:#ff5900}.ex button:hover .pl{background:#ff5900;transform:rotate(90deg)}.ex button:hover .pl::before,.ex button:hover .pl::after{background:#000}
+.ex button:focus-visible{outline:3px solid #ffc400;outline-offset:-6px}
+html:has(dialog[open]){overflow:hidden}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#111;color:var(--b);overflow:auto;overscroll-behavior:contain}
+dialog[open]{animation:pop .35s ease-out}@keyframes pop{from{opacity:0;transform:translateY(28px)}}
+.dh{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(20px,4vw,60px);background:inherit}
+.dh h2{font-size:clamp(17px,1.4vw,21px)}
+.x{all:unset;box-sizing:border-box;cursor:pointer;width:52px;height:52px;border-radius:50%;border:2px solid currentColor;position:relative}.x::before,.x::after{content:"";position:absolute;left:27%;right:27%;top:50%;height:2px;margin-top:-1px;background:currentColor;transform:rotate(45deg)}.x::after{transform:rotate(-45deg)}.x:hover{background:#ff5900;border-color:#ff5900;color:#111}.x:focus-visible{outline:3px solid #ff5900;outline-offset:3px}
+#d-gear{background:#000;overflow:hidden}#d-gear .x{position:fixed;z-index:6;top:18px;right:18px;width:44px;height:44px;border:0;border-radius:0;background:#000;color:#ff5900}
+.lk{height:100dvh;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}.lk::-webkit-scrollbar{display:none}
+.lk>div{flex:none;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.lk .hero{position:relative;overflow:hidden;display:grid;place-items:center;min-height:0}.lk .hero img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;transform:scale(.9) translateY(3%);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .5s}.lk .in2 .hero img{transform:none;opacity:1}
+.lk .det{display:grid;min-height:0}.lk .det img{width:100%;height:100%;min-height:0;object-fit:cover;display:block}.lk .d4{grid-template:1fr 1fr/1fr 1fr}.lk .d2{grid-template-rows:1fr 1fr}.lk .d4 *,.lk .d2 *{min-height:0}
+.lk .duo2 .hero{grid-template-columns:1fr}.lk .hero img.fr{inset:5% auto auto 3%;width:60%;height:62%;z-index:1}.lk .hero img.bk{inset:auto 2% 4% auto;width:62%;height:64%;z-index:2}
+.lk>.four{grid-template:1fr 1fr/1fr 1fr}.lk .four>img{width:100%;height:100%;min-height:0;object-fit:cover}
+#lkr{position:fixed;z-index:6;left:18px;bottom:18px;width:124px;background:#000;color:#ff5900;padding:8px;display:grid;gap:8px;font:700 18px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}#lkr div{display:flex;justify-content:space-between;align-items:center}#lkr small{font-size:11px;font-weight:500;opacity:.75}
+#lkr button{all:unset;box-sizing:border-box;cursor:pointer;width:50px;height:28px;box-shadow:inset 0 0 0 1.5px #ff5900;display:grid;place-items:center}#lkr button::before{content:"";width:7px;height:7px;border:solid;border-width:0 2px 2px 0;transform:rotate(-45deg)}#lkr button:first-child::before{transform:rotate(135deg)}#lkr button:hover{background:#ff5900;color:#000}#lkr button:disabled{opacity:.3;pointer-events:none}#lkr button:focus-visible{outline:3px solid #ffc400;outline-offset:2px}
+#lkr .t i{flex:1;height:3px;margin-right:3px;background:#ff5900;opacity:.3;transition:opacity .3s}#lkr .t i.on{opacity:1}
+@media(max-width:820px){.lk>div{grid-template-columns:none;grid-template-rows:minmax(0,1.35fr) minmax(0,1fr)}.lk .d2{grid-template:1fr 1fr/1fr}.lk .d2 img:first-child{object-position:50% 18%}.lk .hero img{inset:9% 5% 5%;width:90%;height:86%}.lk>.four{grid-template:1fr 1fr/1fr 1fr}.lk .hero img.fr{inset:7% auto auto 2%;width:64%;height:52%}.lk .hero img.bk{inset:auto 1% 3% auto;width:66%;height:54%}#lkr{left:10px;bottom:10px;width:104px;font-size:16px}#lkr button{width:41px;height:34px}}
+/* devices */
+.rig{position:relative;width:min(1300px,calc((100dvh - 176px)*1.62),76vw);margin:0 auto 34px;left:-5%;z-index:0}
+.rig .f{background:#050505;border:1px solid #4a4a4a;border-radius:18px;padding:1.2%}
+.scr,.ps{overflow:auto;overscroll-behavior:contain;background:#000;scrollbar-width:none}.scr::-webkit-scrollbar,.ps::-webkit-scrollbar{display:none}
+.scr{aspect-ratio:16/9}
+.rig .ch{height:40px;margin-top:-18px;background:linear-gradient(#d9d9dc,#b9b9bd);border-radius:0 0 18px 18px;position:relative;z-index:-1}
+.rig .st{width:18%;height:44px;margin:auto;background:linear-gradient(#85858a,#c9c9cd 55%)}.rig .bs{width:25%;height:8px;margin:auto;border-radius:5px 5px 0 0;background:#d9d9dc}
+.ph2{position:absolute;right:-14.5%;bottom:0;width:19%;aspect-ratio:.485;border:clamp(5px,.55vw,9px) solid #050505;outline:1px solid #6a6a6a;border-radius:clamp(20px,2.5vw,38px);overflow:hidden;background:#000;box-shadow:0 24px 60px #000c}.ph2 .ps{height:100%}
+.hint{font-size:16px;color:#c9c4b9;margin-left:auto;margin-right:24px}
+/* site idea */
+.site{container-type:inline-size;background:#000;color:var(--b);font-size:20px;line-height:1.5}
+.site *{animation-play-state:running}.site .sec{padding:120px 80px}.site h4{margin:0;font-weight:800;font-stretch:125%;letter-spacing:-.03em;line-height:.95;font-size:84px;text-transform:uppercase;text-wrap:balance}
+.site .bt{display:inline-block;background:#ff5900;color:#111;font-weight:700;font-stretch:112%;padding:19px 34px;white-space:nowrap}.site .bt.l{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.site .bt.d{background:#111;color:var(--b)}.site .cta{display:flex;gap:12px;flex-wrap:wrap}
+.site .nv1{position:sticky;top:0;z-index:4;background:#000;display:flex;align-items:center;gap:40px;padding:18px 80px;font-weight:600}.site .nv1 img{width:164px;margin-right:auto}
+.site .he{position:relative;height:720px;overflow:hidden;display:grid;align-items:center;isolation:isolate}
+.site .duo{position:absolute;right:0;top:0;height:100%;width:56%;z-index:-1}.site .duo img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;filter:grayscale(1) contrast(1.1) brightness(2.5)}.site .duo::after{content:"";position:absolute;inset:0;background:#ff5900;mix-blend-mode:multiply}
+.site .he>div:last-child{padding-left:80px;display:grid;gap:38px}.site .he h4{font-size:102px;line-height:.93}
+.site .tk{background:#ff5900;color:#111;overflow:hidden;white-space:nowrap}.site .tk div{display:inline-flex;align-items:center;gap:34px;padding:20px 17px;font-weight:800;font-stretch:125%;font-size:34px;text-transform:uppercase;line-height:1;animation:tk 26s linear infinite}.site .tk img{width:44px;height:44px;flex:none;max-width:none}
+@keyframes tk{to{transform:translateX(-50%)}}
+.site .nm{background:var(--b);color:#111;display:grid;grid-template-columns:auto minmax(0,1fr);gap:90px;align-items:end}.site .nm>div>b{display:block;font-size:430px;line-height:.74;font-weight:900;font-stretch:125%;letter-spacing:-.075em;margin-left:-.03em;padding-right:.06em}.site .nm h4{font-size:44px;margin-top:52px;max-width:13ch}
+.site .bars{display:grid;gap:9px;font-size:18px;line-height:1.2}.site .bars p{font-weight:800;font-stretch:118%;font-size:22px;margin-top:16px;display:flex;justify-content:space-between;max-width:none}.site .bars div{display:grid;grid-template-columns:150px 1fr 1.2em;gap:14px;align-items:center}.site .bars i{height:16px;background:#ff5900}.site .bars span:last-child{text-align:right;font-weight:700}
+.site .op{position:relative;min-height:860px;isolation:isolate;display:grid;align-content:space-between;gap:80px}.site .op>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;z-index:-1;filter:grayscale(1) contrast(1.15) brightness(.42)}
+.site .tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px}.site .tr div{border-top:3px solid #ff5900;padding-top:22px}.site .tr b{display:block;font-weight:800;font-stretch:125%;font-size:40px;line-height:1.1;margin-bottom:10px}
+.site .li{background:#14243d url(img/pat-n.png) center/520px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:90px;align-items:center}.site .li>img{width:100%}.site .li>div{display:grid;gap:32px;color:#ffc400}.site .li p{color:var(--b);font-size:24px}.site .li .bt{background:#ffc400}
+.site .ga{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0;background:#111}.site .ga>img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}.site .ga>div{padding:110px 80px;display:grid;gap:28px;align-content:center}.site .ga .q{font-size:32px;line-height:1.25;font-weight:700;font-stretch:112%;color:#ff5900}
+.site .we{background:#fff;color:#111;padding-bottom:0}.site .hd{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}.site .we>img{width:100%;margin-top:20px}.site .cl{display:grid;grid-template-columns:1fr 1fr}.site .cl img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.site .gi{background:#ff5900;color:#111}.site .gi h4{font-size:152px;line-height:.88;margin-bottom:56px}.site .gi .bt.l{color:#111}
+.site .fo{display:grid;gap:60px;padding-bottom:70px}.site .fo img{width:100%}.site .fo p{max-width:80ch}
+@container(max-width:700px){.site .sec,.site .nv1{padding-inline:20px}.site .sec{padding-block:64px}.site h4{font-size:39px}.site .nv1{padding-block:12px}.site .nv1 span:not(.bt){display:none}.site .nv1 img{width:112px}.site .nv1 .bt{padding:11px 20px}
+.site .he{height:596px;align-items:end}.site .duo{width:100%;height:62%;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}.site .he>div:last-child{padding:0 20px 30px;gap:20px}.site .he h4{font-size:36px}.site .bt{padding:16px 24px}
+.site .tk div{font-size:22px;gap:20px;padding:14px 10px}.site .tk img{width:28px;height:28px}
+.site .nm,.site .tr,.site .li,.site .ga{grid-template-columns:minmax(0,1fr);gap:36px}.site .nm>div>b{font-size:210px}.site .nm h4{font-size:28px;margin-top:30px}.site .bars div{grid-template-columns:118px 1fr 1.2em}.site .op{min-height:620px;gap:150px}.site .op>img{object-position:28% 0}.site .tr{gap:24px}.site .tr b{font-size:28px}
+.site .li>img{width:66%}.site .ga{gap:0}.site .ga>div{padding:50px 20px}.site .ga .q{font-size:25px}.site .gi h4{font-size:52px;margin-bottom:32px}.site .cl{grid-template-columns:1fr}.site .li p{font-size:19px}}
+@media(max-width:820px){.hint{display:none}.rig{left:0;width:calc(100vw - 32px);margin-bottom:20px}.rig .f{padding:7px;border-radius:30px}.scr{aspect-ratio:auto;height:calc(100dvh - 128px);border-radius:23px}.rig .ch,.rig .st,.rig .bs,.ph2{display:none}}
+/* social */
+.phs{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:clamp(24px,4.5vw,76px);padding:6px 20px 70px}
+.phw{display:grid;gap:18px;justify-items:center;align-content:start;font-weight:700;margin:0}
+.phn{width:min(352px,calc((100dvh - 170px)*.485),27vw);aspect-ratio:.485;border:9px solid #050505;outline:1px solid #8a8f76;border-radius:44px;overflow:hidden;background:#000;display:flex;flex-direction:column;position:relative;container-type:inline-size;font-weight:400}
+.pf{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:24px 16px 14px;font-size:14px;line-height:1.35}.pf img{width:64px;height:64px;border-radius:50%;background:#14243d;padding:5px}.pf b{font-size:18px;font-stretch:115%}
+.gr{flex:1;min-height:0;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.gr>div{display:flex;flex-direction:column;animation:up 40s linear infinite}.gr>div:nth-child(2){animation-name:down;animation-duration:46s}.gr>div:nth-child(3){animation-duration:52s}
+.phn:hover .gr>div{animation-play-state:paused}
+@keyframes up{to{transform:translateY(-50%)}}@keyframes down{from{transform:translateY(-50%)}to{transform:none}}
+.tl{flex:none;aspect-ratio:4/5;margin-bottom:3px;display:grid;place-items:center;overflow:hidden;background-size:cover;background-position:center;font-weight:800;font-stretch:120%;line-height:1;text-align:center}
+.tl.b{filter:grayscale(1) brightness(1.3)}.tl img{width:76%}.tl.r{filter:grayscale(1) contrast(1.15) brightness(.85)}
+/* designed posts and stories, sized to their own width */
+.po{position:relative;overflow:hidden;isolation:isolate;container-type:inline-size;background:#111;color:var(--b)}.po.p45{aspect-ratio:4/5}
+.po>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) contrast(1.15) brightness(.6)}.po>img.bg.c{filter:none}
+.po .in{position:absolute;inset:0;padding:8cqw;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.po h5{margin:0;font-weight:800;font-stretch:125%;letter-spacing:-.03em;line-height:.95;font-size:12.8cqw;text-transform:uppercase}.po small{font-size:max(4.4cqw,11px);line-height:1.35;font-weight:600}.po .lg{width:34cqw}.po .cr{width:22cqw}
+.po.nm5 h5{font-size:55cqw;letter-spacing:-.08em;line-height:.74}
+.str{position:absolute;inset:0}.str .po{position:absolute;inset:0;opacity:0;transition:opacity .35s}.str .po.on{opacity:1}.str .in{padding:19cqw 8cqw 12cqw}
+.sb{position:absolute;z-index:3;top:16px;left:18px;right:18px;display:flex;gap:4px}.sb i{flex:1;height:3px;background:#ffffff50;overflow:hidden}.sb i::after{content:"";display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}.sb i.dn::after{transform:none}.sb i.on::after{animation:fl 3.6s linear forwards}@keyframes fl{to{transform:none}}
+.fd{flex:1;min-height:0;overflow:auto;scrollbar-width:none;overscroll-behavior:contain}.fd::-webkit-scrollbar{display:none}
+.fh{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:700;font-size:15px}.fh img{width:34px;height:34px;border-radius:50%;background:#14243d;padding:3px}.fd p{padding:12px 14px 20px;font-size:14px;line-height:1.4}.phn .fd{padding-top:14px}
+.ps6{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0 clamp(16px,4vw,60px) 70px}
+.ba{padding:20px clamp(16px,4vw,60px) 80px}.ba h3{font-size:clamp(28px,3.7vw,58px);text-transform:uppercase;margin-bottom:clamp(22px,2.6vw,40px)}
+.bg4{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:22px 14px}.bg4 figure{margin:0}.bg4 figcaption{margin-top:8px;font-weight:700}.bg4 .was{aspect-ratio:1;width:100%;object-fit:cover}
+.po .ph{position:absolute;left:0;right:0;top:0;height:56%;z-index:-1}.po .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(.8);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.po .xx{position:absolute;right:8cqw;top:8cqw;height:62cqw;width:auto;max-width:none;z-index:-1;opacity:.95}
+@media(max-width:820px){.bg4{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:1fr 1fr;gap:22px 8px;align-items:start}.bg4 .was{aspect-ratio:4/5}}
+@media(max-width:820px){.phs{grid-template-columns:minmax(0,1fr);gap:44px;padding-bottom:50px}.phn{width:min(330px,84vw)}.ps6{grid-template-columns:1fr 1fr;gap:8px}}
+@media(prefers-reduced-motion:reduce){.sb i.on::after{transform:none}}
+</style>
+<section class="ex" id="next">
+<button type="button" data-d="d-gear"><b>Apparel</b><span class="pl"></span></button>
+<button type="button" data-d="d-site"><b>Website</b><span class="pl"></span></button>
+<button type="button" data-d="d-social"><b>Social</b><span class="pl"></span></button>
+</section>
+
+<dialog id="d-gear" aria-label="Apparel"><button class="x" aria-label="Close"></button>
+<div class="lk" tabindex="0" role="region" aria-label="Apparel, swipe or use arrows">
+<div><div class="hero" style="background:#73785b"><img src="img/cut-varsity.webp" alt="Black and orange varsity jacket, open to show the pattern lining"></div><div class="det d4"><img src="img/varsity-crest.jpg" alt="Crest patch on the sleeve" style="object-position:29% 50%"><img src="img/varsity-verse.jpg" alt="Luke 17:2 printed inside"><img src="img/varsity-lining.jpg" alt="Millstone, chain and cross lining"><img src="img/varsity-cuff.jpg" alt="Cross and logo at the cuff" style="object-position:22% 50%"></div></div>
+<div class="duo2"><div class="hero" style="background:#ffc400"><img src="img/cut-coach-front.webp" alt="Navy coach jacket, front" class="fr"><img src="img/cut-coach-back.webp" alt="Navy coach jacket, back" class="bk"></div><div class="det d2"><img src="img/s-back.jpg" alt="Yellow logo across the back"><img src="img/s-chest.jpg" alt="Yellow crest on the chest"></div></div>
+<div class="duo2"><div class="hero" style="background:#b5a589"><img src="img/cut-tee-front.webp" alt="Charcoal tee, front, with an orange crest" class="fr"><img src="img/cut-tee-back.webp" alt="Charcoal tee, back, with the Operation 17:2 wordmark and tagline" class="bk"></div><div class="det d2"><img src="img/tee-back.jpg" alt="Orange wordmark, tagline and cross across the back"><img src="img/tee-crest.jpg" alt="Orange and gray crest on the chest"></div></div>
+<div><div class="hero" style="background:#ff5900"><img src="img/cut-vest.webp" alt="Black team vest with a yellow logo patch"></div><div class="det"><img src="img/vest-close.jpg" alt="Embroidered outline logo patch"></div></div>
+<div class="four"><div class="hero" style="background:#c5a253"><img src="img/cut-beanie-red.webp" alt="Red knit beanie"></div><img src="img/beanie-navy-patch.jpg" alt="Cream and burgundy crest patch" style="object-position:50% 100%"><img src="img/beanie-patch.jpg" alt="Black and white crest patch" style="object-position:50% 100%"><div class="hero" style="background:#f2eee4"><img src="img/cut-beanie-navy.webp" alt="Navy knit beanie"></div></div>
+</div>
+<div id="lkr"><div><span></span></div><div class="t" aria-hidden="true"></div><div><button type="button" aria-label="Previous"></button><button type="button" aria-label="Next"></button></div></div></dialog>
+
+<dialog id="d-site" aria-labelledby="h-site"><div class="dh"><h2 id="h-site">Website</h2><span class="hint">Scroll inside the screen</span><button class="x" aria-label="Close"></button></div>
+<div class="rig"><div class="f"><div class="scr" tabindex="0" role="region" aria-label="Website idea, scroll to explore"><div class="site">
+<div class="nv1"><img src="img/op-o.png" alt="OP.17:2"><span>The work</span><span>Garrett</span><span>Gear</span><span>Speaking</span><span class="bt">Give</span></div>
+<div class="he"><div class="duo"><img src="img/garrett-studio.jpg" alt="Garrett Gross in orange and black"></div><div><h4>Protecting<br>children.<br>Hunting<br>predators.</h4><div class="cta"><span class="bt">Give</span><span class="bt l">Join the mission</span></div></div></div>
+<div class="tk" aria-hidden="true"><div><span>Detect</span><img src="img/stone-k.png" alt=""><span>Protect</span><img src="img/stone-k.png" alt=""><span>Defend</span><img src="img/stone-k.png" alt=""><span>Detect</span><img src="img/stone-k.png" alt=""><span>Protect</span><img src="img/stone-k.png" alt=""><span>Defend</span><img src="img/stone-k.png" alt=""><span>Detect</span><img src="img/stone-k.png" alt=""><span>Protect</span><img src="img/stone-k.png" alt=""><span>Defend</span><img src="img/stone-k.png" alt=""><span>Detect</span><img src="img/stone-k.png" alt=""><span>Protect</span><img src="img/stone-k.png" alt=""><span>Defend</span><img src="img/stone-k.png" alt=""></div></div>
+<div class="sec nm"><div><b>31</b><h4>cases handed to law enforcement</h4></div><div class="bars"><p><span>Illinois</span><span>20</span></p><div><span>Union</span><i style="width:100%"></i><span>9</span></div><div><span>Franklin</span><i style="width:56%"></i><span>5</span></div><div><span>Williamson</span><i style="width:11%"></i><span>1</span></div><div><span>Gallatin</span><i style="width:11%"></i><span>1</span></div><div><span>Randolph</span><i style="width:11%"></i><span>1</span></div><div><span>Saline</span><i style="width:11%"></i><span>1</span></div><div><span>Perry</span><i style="width:11%"></i><span>1</span></div><div><span>Jefferson</span><i style="width:11%"></i><span>1</span></div><p><span>Missouri</span><span>9</span></p><div><span>Cape Girardeau</span><i style="width:78%"></i><span>7</span></div><div><span>St. Louis</span><i style="width:22%"></i><span>2</span></div><p><span>Florida</span><span>2</span></p><div><span>Putnam</span><i style="width:11%"></i><span>1</span></div><div><span>Hamilton</span><i style="width:11%"></i><span>1</span></div></div></div>
+<div class="sec op"><img src="img/hero-arrest-night.jpg" alt="Garrett at night during an operation"><h4>How we stand<br>in the gap</h4><div class="tr"><div><b>Detect</b>Trained, supervised online operations identify offenders.</div><div><b>Protect</b>Vulnerable children are shielded through prayer, action and advocacy.</div><div><b>Defend</b>We document the truth and hand the evidence to law enforcement.</div></div></div>
+<div class="sec li"><img src="img/crest-y.png" alt="OP.17:2 crest"><div><h4>Every link is one of us</h4><p>Volunteer, lead, or help start a team near you.</p><div class="cta"><span class="bt">Join the mission</span></div></div></div>
+<div class="ga"><img src="img/garrett-cowboy-hat.jpg" alt="Garrett Gross"><div><h4>Garrett Gross</h4><p>Professional mixed martial artist, coach, gym owner and father. He came to this work through his own redemption.</p><p class="q">“Glorify God. Protect the innocent. Build disciples who lead and love.”</p><div class="cta"><span class="bt l">Book Garrett to speak</span></div></div></div>
+<div class="sec we"><div class="hd"><h4>Wear the mission</h4><span class="bt">Shop gear</span></div><img src="img/jacket-navy.jpg" alt="Navy coach jacket front and back"></div><div class="cl"><img src="img/s-back.jpg" alt="Logo across the jacket back"><img src="img/s-chest.jpg" alt="Crest on the jacket chest"></div>
+<div class="sec gi"><h4>Stand with the little ones</h4><div class="cta"><span class="bt d">Give once</span><span class="bt l">Give monthly</span></div></div>
+<div class="sec fo"><img src="img/out-o.png" alt="OP.17:2"><p>Worried about a child? Call 911 if there is immediate danger. Report online exploitation to the NCMEC CyberTipline at report.cybertip.org or 1-800-843-5678.</p></div>
+</div></div></div><div class="ch"></div><div class="st"></div><div class="bs"></div><div class="ph2" aria-hidden="true"><div class="ps"></div></div></div></dialog>
+
+<dialog id="d-social" aria-labelledby="h-social" style="background:#50563c"><div class="dh" style="background:#50563c"><h2 id="h-social">Social</h2><button class="x" aria-label="Close"></button></div>
+<div class="phs">
+<figure class="phw"><div class="phn"><div class="sb"><i></i><i></i><i></i><i></i><i></i></div><div class="str"><div class="po "><div class="ph"><img src="img/ig-gg.jpg" alt="Garrett Gross during a confrontation"></div><div class="in" style="justify-content:flex-end"><h5 style="font-size:12.4cqw">What if it were <span style="color:#ff5900">your child?</span></h5></div></div><div class="po "><img class="bg" src="img/hero-arrest-night.jpg" alt="Garrett during a night operation" style="object-position:28% 0"><div class="in"><img class="cr" src="img/crest-o.png" alt="Crest"><h5>Detect.<br>Protect.<br>Defend.</h5></div></div><div class="po  nm5" style="background:#ff5900;color:#111"><div class="in"><img class="lg" src="img/op-k.png" alt="OP.17:2"><h5>31</h5><small>cases handed to law enforcement.<br>12 counties. 3 states.</small></div></div><div class="po " style="background:#14243d url(img/pat-n.png) center/70cqw;color:#ffc400"><div class="in"><img class="cr" src="img/simple-y.png" alt="Crest"><h5 style="font-size:12.4cqw">Go and make disciples</h5><small>Matthew 28:19</small></div></div><div class="po "><img class="bg c" src="img/s-back.jpg" alt="Logo across the jacket back"><div class="in" style="justify-content:flex-end"><h5 style="color:#ffc400;font-size:12cqw">Coach jacket</h5></div></div></div></div>Stories</figure>
+<figure class="phw"><div class="phn"><div class="pf"><img src="img/crest-y.png" alt="Crest as profile photo"><div><b>op17two</b><br>Detect. Protect. Defend.<br>Luke 17:2</div></div><div class="gr" role="img" aria-label="Social grid mixing photos, logos, pattern and gear"></div></div>The grid</figure>
+<figure class="phw"><div class="phn"><div class="fd" tabindex="0" role="region" aria-label="Feed, scroll to see more posts"><div class="fh"><img src="img/crest-y.png" alt="">op17two</div><div class="po p45" style="background:#14243d"><img class="xx" src="img/cross-y.png" alt=""><div class="in"><img class="lg" src="img/op-y.png" alt="OP.17:2"><div style="display:grid;gap:4cqw;background:#14243d;padding:5cqw 6cqw;margin:0 0 -8cqw -8cqw;padding-left:8cqw;padding-bottom:8cqw"><h5 style="font-size:9.6cqw;color:#ffc400">4-week<br>discipleship<br>program</h5><small>Prevention. Protection. Restoration.</small></div></div></div><p>We don’t just want to expose the darkness. We want to point people toward the Light.</p><div class="fh"><img src="img/crest-y.png" alt="">op17two</div><div class="po p45"><img class="bg" src="img/garrett-studio.jpg" alt="Garrett Gross" style="object-position:50% 0;filter:grayscale(1) contrast(1.08) brightness(1.15)"><div class="in" style="justify-content:flex-end"><h5 style="font-size:10cqw">Glorify God. Protect the innocent.</h5></div></div><p>Glorify God. Protect the innocent. Build disciples who lead and love.</p><div class="fh"><img src="img/crest-y.png" alt="">op17two</div><div class="po p45 nm5" style="background:#ff5900;color:#111"><div class="in"><img class="lg" src="img/op-k.png" alt="OP.17:2"><h5>31</h5><small>cases handed to law enforcement.<br>12 counties. 3 states.</small></div></div><p>31 cases. 12 counties. 3 states.</p><div class="fh"><img src="img/crest-y.png" alt="">op17two</div><div class="po p45"><img class="bg c" src="img/s-back.jpg" alt="Logo across the jacket back"><div class="in" style="justify-content:flex-end"><h5 style="color:#ffc400;font-size:12cqw">Coach jacket</h5></div></div><p>Coach jacket. Navy and yellow.</p></div></div>The feed</figure>
+</div>
+<div class="ba"><h3>Same message. New look.</h3><div class="bg4"><figure><img class="was" src="img/ig-child.jpg" alt="A video cover: Garrett with caption text over his chest"><figcaption>Today</figcaption></figure><figure><div class="po p45"><div class="ph"><img src="img/ig-gg.jpg" alt="Garrett Gross during a confrontation"></div><div class="in" style="justify-content:flex-end"><h5 style="font-size:12.4cqw">What if it were <span style="color:#ff5900">your child?</span></h5></div></div><figcaption>New</figcaption></figure><figure><img class="was" src="img/ig-disc.jpg" alt="Cross at sunset with serif text"><figcaption>Today</figcaption></figure><figure><div class="po p45" style="background:#14243d"><img class="xx" src="img/cross-y.png" alt=""><div class="in"><img class="lg" src="img/op-y.png" alt="OP.17:2"><div style="display:grid;gap:4cqw;background:#14243d;padding:5cqw 6cqw;margin:0 0 -8cqw -8cqw;padding-left:8cqw;padding-bottom:8cqw"><h5 style="font-size:9.6cqw;color:#ffc400">4-week<br>discipleship<br>program</h5><small>Prevention. Protection. Restoration.</small></div></div></div><figcaption>New</figcaption></figure><figure><img class="was" src="img/ig-idoc.jpg" alt="Poster with three logos, mugshots and grunge type"><figcaption>Today</figcaption></figure><figure><div class="po p45" style="background:#000"><div class="in"><img class="lg" src="img/op-o.png" alt="OP.17:2"><div><h5 style="font-size:62cqw;line-height:.74;color:#ff5900;margin-left:-.03em">5</h5></div><div style="display:grid;gap:3cqw"><h5 style="font-size:10.4cqw">Convicted. In prison.</h5><small>Illinois, 2026. With Online Predator Intervention and People U Preds.</small></div></div></div><figcaption>New</figcaption></figure><figure><img class="was" src="img/ig-arrest.jpg" alt="Selfie with an arrest behind" style=object-position:20%><figcaption>Today</figcaption></figure><figure><div class="po p45"><img class="bg" src="img/ig-arrest.jpg" alt="Garrett outside a home as police make an arrest" style="object-position:22% 50%;filter:grayscale(1) contrast(1.15) brightness(.62)"><div class="in"><img class="cr" src="img/crest-o.png" alt="Crest" style="margin-left:auto"><div style="display:grid;gap:3cqw"><h5 style="font-size:12cqw">Jackson, Missouri</h5><small>Confronted. Arrested. Charged.</small></div></div></div><figcaption>New</figcaption></figure></div></div>
+<div class="ps6"><div class="po p45"><img class="bg" src="img/cross-procession.jpg" alt="Procession carrying the cross" style="object-position:42% 50%;filter:grayscale(1) contrast(1.1) brightness(.4)"><div class="in"><h5 style="color:#ff5900;font-size:17cqw">These<br>little<br>ones</h5><small>Luke 17:2</small></div></div><div class="po p45 nm5" style="background:#ff5900;color:#111"><div class="in"><img class="lg" src="img/op-k.png" alt="OP.17:2"><h5>31</h5><small>cases handed to law enforcement.<br>12 counties. 3 states.</small></div></div><div class="po p45"><img class="bg" src="img/hero-arrest-night.jpg" alt="Garrett during a night operation" style="object-position:28% 0"><div class="in"><img class="cr" src="img/crest-o.png" alt="Crest"><h5>Detect.<br>Protect.<br>Defend.</h5></div></div><div class="po p45" style="background:#14243d url(img/pat-n.png) center/70cqw;color:#ffc400"><div class="in"><img class="cr" src="img/simple-y.png" alt="Crest"><h5 style="font-size:12.4cqw">Go and make disciples</h5><small>Matthew 28:19</small></div></div><div class="po p45" style="background:var(--b);color:#111"><div class="in"><img class="lg" src="img/out-k.png" alt="OP.17:2"><h5 style="font-size:12.4cqw">Worried about a child?</h5><small>In danger now: call 911.<br>Online: report.cybertip.org<br>1-800-843-5678</small></div></div><div class="po p45"><img class="bg" src="img/garrett-studio.jpg" alt="Garrett Gross" style="object-position:50% 0;filter:grayscale(1) contrast(1.08) brightness(1.15)"><div class="in" style="justify-content:flex-end"><h5 style="font-size:10cqw">Glorify God. Protect the innocent.</h5></div></div><div class="po p45"><img class="bg c" src="img/camo.jpg" alt="Woodland camouflage" style="filter:brightness(.55)"><div class="in" style="justify-content:center;align-items:center"><img src="img/crest-o.png" alt="Crest" style="width:62cqw"></div></div><div class="po p45"><img class="bg c" src="img/s-back.jpg" alt="Logo across the jacket back"><div class="in" style="justify-content:flex-end"><h5 style="color:#ffc400;font-size:12cqw">Coach jacket</h5></div></div></div></dialog>
+
+<section style="place-items:center"><img src="img/tag-b.png" alt="Operation 17:2. Protecting children. Hunting predators. Bringing justice." style="width:min(540px,66vw)"></section>
+
+<style>#lkr span{cursor:default;touch-action:manipulation;user-select:none;-webkit-user-select:none}#d-n form{display:grid;gap:18px;width:min(420px,86vw);margin:22vh auto 0}#d-n form input{font:inherit;font-size:20px;padding:14px 16px;border:2px solid #ff5900;background:#000;color:var(--b);border-radius:0;width:100%}#d-n form button{all:unset;cursor:pointer;background:#ff5900;color:#111;font-weight:800;text-align:center;padding:15px}#d-n form button:focus-visible{outline:3px solid #ffc400;outline-offset:3px}#d-n form p{min-height:1.5em}</style>
+<dialog id="d-n" aria-label="Notes"><div class="dh"><span></span><button class="x" aria-label="Close"></button></div><form><label for="nc">Access code</label><input id="nc" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"><button type="submit">Open</button><p role="status"></p></form><div id="nb"></div></dialog>
+<script>{
+const H=document.documentElement,$=q=>document.querySelector(q),s=[...document.querySelectorAll('section')],menu=$('#menu'),L=[...menu.querySelectorAll('a')],nx=$('#nx');
+history.scrollRestoration='manual';
+const go=()=>{if(!H.classList.contains('shut'))return;scrollTo({top:0,behavior:'instant'});H.classList.remove('shut')};
+$('#gate button').onclick=go;
+const intro=$('.intro p'),line=$('.intro i'),T=L.map(a=>$(a.getAttribute('href')));
+const at=()=>{let i=0;s.forEach((x,k)=>{if(x.getBoundingClientRect().top<innerHeight*.4)i=k});return i};
+const to=i=>s[Math.max(0,Math.min(s.length-1,i))].scrollIntoView();
+// small readout: page number, millstone wheel, ruler. All driven by scroll.
+const n=s.length-1,pg=$('#pg'),two=v=>String(v).padStart(2,'0');
+$('#g2').innerHTML=Array.from({length:8},(_,i)=>{const a=i*Math.PI/4+.07,b=(i+1)*Math.PI/4-.07,p=(r,t)=>(r*Math.sin(t)).toFixed(2)+' '+(-r*Math.cos(t)).toFixed(2);return `<path d="M${p(14,a)}A14 14 0 0 1 ${p(14,b)}L${p(5.5,b)}A5.5 5.5 0 0 0 ${p(5.5,a)}Z"/>`}).join('');
+$('#g4').innerHTML='<i></i>'.repeat(n+1);
+const wedge=[...document.querySelectorAll('#g2 path')],R=[...document.querySelectorAll('#g4 i')];
+const tick=()=>{const y=scrollY,h=innerHeight;intro.style.opacity=Math.max(0,1-y/(h*.7));line.style.visibility=y>8?'hidden':'visible';
+const i=at(),r=s[i].getBoundingClientRect(),end=y+h>=H.scrollHeight-4,all=Math.min(1,y/(H.scrollHeight-h));
+// Next shows only when the end of the section is on screen
+nx.classList.toggle('on',i===0||end||r.bottom<=h+8);nx.firstChild.textContent=end?'Back to top':'Next section';nx.classList.toggle('up',end);
+pg.innerHTML=`${two(i)}<small>/${two(n)}</small>`;
+wedge.forEach((w,k)=>w.classList.toggle('f',(k+.5)/8<=all));$('#g2').style.transform=`rotate(${(all*360).toFixed(1)}deg)`;
+R.forEach((x,k)=>x.className=k===i?'c':k<i?'d':'');
+let k=-1;T.forEach((t,i)=>{if(t.getBoundingClientRect().top<h*.45)k=i});L.forEach((a,i)=>{const o=i===k;if(o&&!a.classList.contains('on')&&menu.scrollWidth>menu.clientWidth)menu.scrollTo({left:a.offsetLeft-40,behavior:'smooth'});a.classList.toggle('on',o)})};
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+nx.onclick=()=>nx.classList.contains('up')?to(0):to(at()+1);
+const hb=$('#hb'),bar=v=>{menu.classList.toggle('on',v);hb.classList.toggle('on',v);hb.setAttribute('aria-expanded',v)};hb.onclick=()=>bar(!menu.classList.contains('on'));
+L.forEach((a,i)=>a.onclick=e=>{e.preventDefault();T[i].scrollIntoView()});
+addEventListener('keydown',e=>{const d=/^(ArrowRight|PageDown)$/.test(e.key)?1:/^(ArrowLeft|PageUp)$/.test(e.key)?-1:0;if(e.key==='Escape'&&!$('dialog[open]'))bar(false);if(!d||$('dialog[open]'))return;e.preventDefault();H.classList.contains('shut')?go():to(at()+d)});
+// popups
+const scr=$('.scr'),site=$('.scr .site'),ps=$('.ps'),wide=()=>innerWidth>820;
+const fit=()=>{site.style.width=wide()?'1440px':'auto';site.style.zoom=wide()?scr.clientWidth/1440:1;if(wide()){if(!ps.firstChild)ps.append(site.cloneNode(true));const m=ps.firstChild;m.style.width='390px';m.style.zoom=ps.clientWidth/390}};
+scr.addEventListener('scroll',()=>{if(ps.firstChild)ps.scrollTop=scr.scrollTop/(scr.scrollHeight-scr.clientHeight)*(ps.scrollHeight-ps.clientHeight)},{passive:true});
+// stories: play one after another while the popup is open
+const so=$('#d-social'),st=[...document.querySelectorAll('.str .po')],sb=[...document.querySelectorAll('.sb i')];let k=0,tm;
+const show=n=>{k=(n+st.length)%st.length;st.forEach((x,i)=>x.classList.toggle('on',i===k));sb.forEach((x,i)=>{x.className=i<k?'dn':'';if(i===k){void x.offsetWidth;x.className='on'}});clearTimeout(tm);tm=setTimeout(()=>so.open&&show(k+1),3600)};
+$('.str').onclick=e=>show(k+(e.offsetX<e.currentTarget.clientWidth*.3?-1:1));
+// apparel lookbook
+const lk=$('.lk'),sl=[...lk.children],lr=$('#lkr'),lb=lr.querySelectorAll('button');lr.querySelector('.t').innerHTML='<i></i>'.repeat(sl.length);const lt=lr.querySelectorAll('i');
+const li=()=>Math.round(lk.scrollLeft/lk.clientWidth)||0,ls=()=>{const c=li();sl.forEach((x,i)=>x.classList.toggle('in2',i===c));lt.forEach((x,i)=>x.classList.toggle('on',i<=c));lr.querySelector('span').innerHTML=two(c+1)+'<small>/'+two(sl.length)+'</small>';lb[0].disabled=c===0;lb[1].disabled=c===sl.length-1};
+const lgo=i=>lk.scrollTo({left:Math.max(0,Math.min(sl.length-1,i))*lk.clientWidth,behavior:'smooth'});
+lk.addEventListener('scroll',ls,{passive:true});lb[0].onclick=()=>lgo(li()-1);lb[1].onclick=()=>lgo(li()+1);
+$('#d-gear').addEventListener('keydown',e=>{const d=/^(ArrowRight|ArrowDown|PageDown)$/.test(e.key)?1:/^(ArrowLeft|ArrowUp|PageUp)$/.test(e.key)?-1:0;if(d){e.preventDefault();lgo(li()+d)}});
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const d=document.getElementById(b.dataset.d);d.showModal();d.scrollTop=0;if(d.id==='d-gear'){lk.scrollLeft=0;ls()}if(b.dataset.d==='d-site'){fit();scr.scrollTop=0}if(d===so)show(0)});
+document.querySelectorAll('.x').forEach(x=>x.onclick=()=>x.closest('dialog').close());
+addEventListener('resize',()=>$('#d-site').open&&fit());
+// social grid: [background, logo] or [photo, position]
+const P=(f,p='center',c='r')=>`<div class="tl ${c}" style="background-image:url(img/${f}.jpg);background-position:${p}"></div>`,M=(bg,f,w=76)=>`<div class="tl" style="background-color:${bg}"><img src="img/${f}.png" alt="" style="width:${w}%"></div>`,N=n=>`<div class="tl" style="background-image:url(img/pat-${n}.png);background-size:190%"></div>`,W=(bg,c,t,z)=>`<div class="tl" style="background-color:${bg};color:${c};font-size:${z}px">${t}</div>`;
+const C=[[P('hero-arrest-night','28% 0'),M('#ff5900','crest-k'),P('vest-patch','center',''),N('n'),P('s-back','center',''),W('#111','#ff5900','31<br>cases',27),P('garrett-fighter')],
+[M('#111','op-o',84),P('varsity-verse','center',''),P('garrett-studio','50% 15%','b'),P('tee-back','center',''),M('#14243d','simple-y',70),P('cross-procession','42% 50%'),N('o'),W('#ffc400','#111','These<br>little<br>ones',22)],
+[P('varsity-crest','center',''),P('beanie-red','center',''),P('s-chest','60% 50%',''),P('beanie-navy','center',''),N('k'),P('garrett-cowboy-hat'),M('#ffc400','op-k',84),M('#b5a589','stone-k',64),M('#111','verse-o',88)]];
+$('.gr').innerHTML=C.map(c=>`<div>${c.join('')+c.join('')}</div>`).join('')
+}</script>
+<script>{
+const D=document.getElementById('d-n'),F=D.querySelector('form'),I=F.querySelector('input'),O=F.querySelector('p'),B=document.getElementById('nb'),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),K='op172n';
+const mem=(v)=>{try{return v===undefined?localStorage.getItem(K):localStorage.setItem(K,v)}catch(e){return null}};
+const open=async c=>{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveKey']),a=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u('fToG83cvuWp/nXryJ4hxIg=='),iterations:1000000},k,{name:'AES-GCM',length:256},false,['decrypt']);
+const p=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u('t6J1bnJ2QHX5/zRd')},a,u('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'))));B.innerHTML=p.h;F.hidden=true;F.style.display='none';new Function('root',p.j)(B)};
+F.onsubmit=async e=>{e.preventDefault();const c=I.value.toLowerCase().replace(/\s+/g,'');O.textContent='Opening';try{await open(c);mem(c)}catch(x){O.textContent='That code did not work.';I.select()}};
+let n=0,t;document.querySelector('#lkr span').addEventListener('click',()=>{clearTimeout(t);t=setTimeout(()=>n=0,900);if(++n<3)return;n=0;D.showModal();D.scrollTop=0;const c=mem();if(!B.firstChild&&c){O.textContent='Opening';open(c).catch(()=>{O.textContent=''})}});
+}</script>
+</body></html>
